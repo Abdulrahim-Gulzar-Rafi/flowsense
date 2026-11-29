@@ -11,7 +11,7 @@ export class Overlays {
   private caption: HTMLElement;
   private lastReroutes = '';
 
-  constructor(root: HTMLElement, private sim: Simulation) {
+  constructor(root: HTMLElement, private sim: Simulation, private area: string) {
     root.insertAdjacentHTML('beforeend', `
       <div class="overlay clock-card glass">
         <div class="clock" data-o="clock">07:30</div>
@@ -19,7 +19,9 @@ export class Overlays {
         <div class="state-pills" data-o="pills"></div>
       </div>
       <div class="overlay reroute-box" data-o="reroutes"></div>
-      <div class="overlay legend glass">
+      <div class="overlay legend glass" data-o="legend">
+        <button class="legend-toggle" data-o="legendBtn" aria-expanded="true">🗺️ Legend</button>
+        <div class="legend-body">
         <h4>Road density</h4>
         <div class="legend-row"><span class="legend-line" style="background:${COLORS.good}"></span>Smooth &lt; 40%</div>
         <div class="legend-row"><span class="legend-line" style="background:${COLORS.busy}"></span>Busy 40–75%</div>
@@ -37,6 +39,7 @@ export class Overlays {
           <div class="legend-row"><span class="legend-dot" style="background:${COLORS.bad}"></span>Congestion</div>
           <div class="legend-row"><span class="legend-dot" style="background:${COLORS.predict}"></span>AI prediction</div>
         </div>
+        </div>
       </div>
       <div class="overlay caption glass" data-o="caption" hidden></div>`);
     const q = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
@@ -45,13 +48,20 @@ export class Overlays {
     this.pills = q('pills');
     this.reroutes = q('reroutes');
     this.caption = q('caption');
+
+    // Legend folds away; on phones it starts folded so it doesn't cover the map.
+    const legend = q('legend');
+    const btn = q('legendBtn');
+    const setLegend = (open: boolean) => { legend.classList.toggle('collapsed', !open); btn.setAttribute('aria-expanded', String(open)); };
+    setLegend(!window.matchMedia('(max-width: 900px)').matches);
+    btn.onclick = () => setLegend(legend.classList.contains('collapsed'));
   }
 
   update(paused: boolean, speed: number) {
     const st = this.sim.state;
     const clock = this.sim.clock;
     this.clock.textContent = formatClock(clock);
-    this.clockSub.textContent = `Hussain Sagar, Hyderabad · demand ${Math.round(demandAt(clock) * (st.rush ? 3 : 1) * 100)}%`;
+    this.clockSub.textContent = `${this.area} · demand ${Math.round(demandAt(clock) * (st.rush ? 3 : 1) * 100)}%`;
     const pills = [
       paused ? '<span class="pill paused">⏸ Paused</span>' : `<span class="pill">▶ ${speed}x</span>`,
       st.rush ? '<span class="pill on">Rush hour ×3</span>' : '',

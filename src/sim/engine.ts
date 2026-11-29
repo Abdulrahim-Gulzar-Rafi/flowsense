@@ -21,7 +21,8 @@ export class Simulation {
   /** Normal drivers take the fastest route under free-flow conditions (pre-computed once). */
   private staticRoutes = new Map<string, string[]>();
 
-  constructor(public readonly net: Network, private seed = 7) {
+  /** demandScale: 1 = Hyderabad-level traffic; a small town like Guntakal uses less. */
+  constructor(public readonly net: Network, private seed = 7, private demandScale = 1) {
     const w = freeFlowWeight(net);
     for (const a of net.junctionList)
       for (const b of net.junctionList)
@@ -122,7 +123,7 @@ export class Simulation {
   private spawn(dt: number) {
     const st = this.state;
     const js = this.net.junctionList;
-    const rate = CONFIG.baseSpawnRate * demandAt(this.clock) * (st.rush ? CONFIG.rushMultiplier : 1);
+    const rate = CONFIG.baseSpawnRate * this.demandScale * demandAt(this.clock) * (st.rush ? CONFIG.rushMultiplier : 1);
 
     // Poisson-like arrivals: expected count = rate × dt, fractional part handled randomly.
     const count = (expected: number) => Math.floor(expected) + (this.rnd() < expected % 1 ? 1 : 0);

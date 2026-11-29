@@ -16,7 +16,7 @@ export const CONFIG = {
   baseSpawnRate: 0.55,      // vehicles per sim-second at demand multiplier 1.0
   rushMultiplier: 3,        // "Rush Hour" button multiplies spawn rate x3
   accidentCapacityFactor: 0.3, // accident: capacity drops by 70% …
-  accidentSpeedFactor: 0.5,    // … and vehicles pass the blocked lane at half speed
+  accidentSpeedFactor: 0.3,    // … and vehicles crawl past the blocked lane at 30% speed
 
   // --- statistics, alerts & AI ---
   sampleEvery: 2,           // record a density reading every 2 sim-seconds

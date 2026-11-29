@@ -1,2 +1,7 @@
 node_modules
 dist
+
+# Android signing keys: never commit these (losing or leaking them blocks Play Store updates)
+*.jks
+*.keystore
+keystore.properties

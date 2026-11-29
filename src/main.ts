@@ -7,7 +7,7 @@ import '@fontsource/inter/700.css';
 import 'leaflet/dist/leaflet.css';
 import './styles/main.css';
 
-import { ACCIDENT_ROAD, network } from './data';
+import { CITIES, currentCity, shortRoadName, switchCity } from './data/cities';
 import { Dashboard } from './dashboard/dashboard';
 import { MapView } from './map/mapView';
 import { VehicleLayer } from './map/vehicleLayer';
@@ -19,6 +19,9 @@ import { openAiModal } from './ui/modal';
 import { Overlays } from './ui/overlays';
 import { Toasts } from './ui/toasts';
 
+const city = currentCity();
+document.title = `FlowSense · ${city.name}`;
+
 // ---------------------------------------------------------------- page skeleton
 const app = document.getElementById('app')!;
 app.innerHTML = `
@@ -29,38 +32,44 @@ app.innerHTML = `
   </main>`;
 
 // ---------------------------------------------------------------- core objects
-const sim = new Simulation(network);
-const mapView = new MapView(document.getElementById('map')!, network, sim);
+const sim = new Simulation(city.network, 7, city.demandScale);
+const mapView = new MapView(document.getElementById('map')!, city.network, sim);
 const vehicles = new VehicleLayer(mapView.map);
 const dashboard = new Dashboard(document.getElementById('sidebar')!, sim);
-const overlays = new Overlays(document.getElementById('mapWrap')!, sim);
+const overlays = new Overlays(document.getElementById('mapWrap')!, sim, city.area);
 const toasts = new Toasts(document.getElementById('toasts')!);
-const demo = new DemoMode(sim, (text, step, total) => overlays.setCaption(text, step, total));
+const demo = new DemoMode(sim, city, (text, step, total) => overlays.setCaption(text, step, total));
 
 let paused = false;
 let speed = 1;
 
-const accidentShort = network.roads.get(ACCIDENT_ROAD)!.name.split(' (')[0];
-const controls = new Controls(document.getElementById('header')!, {
-  togglePlay: () => { paused = !paused; refreshControls(); },
-  setSpeed: (x) => { speed = x; refreshControls(); },
-  toggleRush: () => { sim.setRush(!sim.state.rush); refreshControls(); },
-  accident: () => { sim.triggerAccident(ACCIDENT_ROAD); refreshControls(); },
-  clearAccident: () => { sim.clearAccident(); refreshControls(); },
-  reset: () => { demo.stop(); resetViews(); sim.reset(); refreshControls(); },
-  setAdaptive: (on) => { sim.setAdaptiveSignals(on); refreshControls(); },
-  toggleDemo: () => {
-    if (demo.running) demo.stop();
-    else {
-      resetViews();
-      speed = 1;
-      paused = false;
-      demo.start();
-    }
-    refreshControls();
+const controls = new Controls(
+  document.getElementById('header')!,
+  {
+    togglePlay: () => { paused = !paused; refreshControls(); },
+    setSpeed: (x) => { speed = x; refreshControls(); },
+    toggleRush: () => { sim.setRush(!sim.state.rush); refreshControls(); },
+    accident: () => { sim.triggerAccident(city.accidentRoad); refreshControls(); },
+    clearAccident: () => { sim.clearAccident(); refreshControls(); },
+    reset: () => { demo.stop(); resetViews(); sim.reset(); refreshControls(); },
+    setAdaptive: (on) => { sim.setAdaptiveSignals(on); refreshControls(); },
+    toggleDemo: () => {
+      if (demo.running) demo.stop();
+      else {
+        resetViews();
+        speed = 1;
+        paused = false;
+        demo.start();
+      }
+      refreshControls();
+    },
+    help: () => openAiModal(),
+    setCity: (id) => switchCity(id),
   },
-  help: () => openAiModal(),
-}, accidentShort);
+  shortRoadName(city.network.roads.get(city.accidentRoad)!.name),
+  Object.values(CITIES).map((c) => ({ id: c.id, name: c.name })),
+  city.id,
+);
 
 function refreshControls() {
   controls.render({
@@ -75,7 +84,7 @@ function resetViews() {
 }
 
 document.addEventListener('keydown', (e) => {
-  if (e.target instanceof HTMLInputElement || document.querySelector('.modal-backdrop')) return;
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || document.querySelector('.modal-backdrop')) return;
   if (e.code === 'Space') { e.preventDefault(); paused = !paused; refreshControls(); }
 });
 

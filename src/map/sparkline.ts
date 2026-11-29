@@ -1,7 +1,7 @@
 // Tiny inline-SVG chart for the road popup: density history (solid) + AI forecast (dashed).
 import { bandColor, COLORS } from './colors';
 
-export function sparkline(history: number[], forecast: number[], w = 280, h = 70): string {
+export function sparkline(history: number[], forecast: number[], w = Math.min(280, window.innerWidth - 80), h = 70): string {
   const hist = history.slice(-150);
   const total = hist.length + Math.max(0, forecast.length - 1);
   if (hist.length < 2) return `<svg width="${w}" height="${h}"><text x="4" y="${h / 2}" fill="#74829a" font-size="11">Collecting data…</text></svg>`;

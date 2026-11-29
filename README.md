@@ -1,10 +1,11 @@
 # FlowSense — AI for smoother, safer cities
 
-An AI-powered traffic monitoring web app that **simulates** traffic on a real map of central
-Hyderabad (around Hussain Sagar). It shows congestion live, raises alerts, **predicts** jams
+An AI-powered traffic monitoring app that **simulates** traffic on real maps of two Indian cities:
+central **Hyderabad** (around Hussain Sagar) and the railway town of **Guntakal** (Andhra Pradesh). It shows congestion live, raises alerts, **predicts** jams
 before they happen and **suggests reroutes** that drivers actually follow.
 
-Built for the school theme **"AI for Better Life"**. It runs entirely in the browser: no backend, no API keys.
+Built for the school theme **"AI for Better Life"**. It runs entirely in the browser (no backend, no API keys),
+works on phones, and is packaged as an **Android app** for the Play Store.
 
 ---
 
@@ -30,7 +31,11 @@ The result: wasted time, wasted fuel, more pollution, and ambulances stuck in qu
 
 ## 3. Features
 
-- 🗺️ **Live map** (Leaflet + OpenStreetMap, dark theme) with 14 real roads and 9 junctions around Hussain Sagar
+- 📍 **Two cities**, switchable from the header:
+  - **Hyderabad**: 14 roads and 9 junctions around Hussain Sagar (hand-traced)
+  - **Guntakal**: 13 roads and 10 junctions (Railway Station, Bus Stand, SH 44, SH 400, Guntakal Main Road), traced from real OpenStreetMap road data
+- 🗺️ **Live map** (Leaflet + OpenStreetMap, dark theme)
+- 📱 **Works on phones**: full-screen map, controls in a ☰ menu, dashboard in a swipe-up sheet
 - 🚗 **Traffic simulation**: cars, buses and ambulances drive along the roads, slow down as roads fill up, queue at signals, and keep to the **left** like in India
 - 🎨 **Roads coloured by density**: green < 40%, orange 40–75%, red > 75%, with smooth colour transitions
 - 🔍 **Click any road** for vehicles, density, average speed and a sparkline with the AI forecast
@@ -39,7 +44,7 @@ The result: wasted time, wasted fuel, more pollution, and ambulances stuck in qu
 - 🧭 **Suggested reroutes** drawn as animated blue dashed lines with "saves ~X min"; 60% of drivers (teal dots) follow them
 - 🚦 **Adaptive signals** ON/OFF toggle to compare live
 - 📊 **Dashboard**: KPI tiles, city-wide density chart with dashed AI forecast, top-5 congested roads, alerts log
-- 🎬 **Scenario buttons**: Rush Hour (×3), Accident on Tank Bund (−70% capacity), Clear Accident, Reset
+- 🎬 **Scenario buttons**: Rush Hour (×3), Accident (−70% capacity on Tank Bund Rd in Hyderabad, Tilak Nagar Road in Guntakal), Clear Accident, Reset
 - ▶️ **Demo Mode**: a scripted ~90-second story that runs everything automatically
 - 💡 **"How the AI works"** explainer for presenting
 
@@ -52,7 +57,8 @@ The result: wasted time, wasted fuel, more pollution, and ambulances stuck in qu
 | Map | Leaflet + OpenStreetMap tiles (no API key) |
 | Charts | Apache ECharts |
 | Tests | Vitest |
-| Data | Local GeoJSON (`src/data/roads.geojson`) + in-memory state |
+| Android app | Capacitor (wraps the same web app; no rewrite) |
+| Data | Local GeoJSON per city (`src/data/hyderabad.geojson`, `src/data/guntakal.geojson`) + in-memory state |
 
 ## 5. How to run
 
@@ -74,6 +80,28 @@ npm run preview    # serve the production build
 > The map tiles load from openstreetmap.org, so the background map needs internet.
 > The simulation, roads and dashboard work offline.
 
+### Android app (Play Store)
+
+The `android/` folder is a Capacitor project that wraps the built web app.
+
+One-time setup: install [Android Studio](https://developer.android.com/studio) (it brings the Android SDK).
+
+```bash
+npm run android:sync   # build the web app and copy it into android/
+npm run android:open   # open the project in Android Studio
+```
+
+In Android Studio:
+
+- **Try it:** plug in a phone (USB debugging on) or start an emulator, then press ▶ Run.
+- **Build for the Play Store:** *Build → Generate Signed App Bundle / APK → Android App Bundle*, create a
+  new upload key (keep the `.jks` file and its passwords safe and **never commit them**), and choose *release*.
+  The `.aab` file is what you upload in the Google Play Console.
+
+After changing the web app, run `npm run android:sync` again before rebuilding.
+The app ID is `com.flowsense.traffic` (set in `capacitor.config.ts`); it can't change after the first Play Store upload.
+Icons and splash screens are generated from `assets/` with `npx capacitor-assets generate --android`.
+
 **Keyboard:** `Space` = pause / play.
 
 ## 6. Architecture
@@ -81,7 +109,7 @@ npm run preview    # serve the production build
 ```mermaid
 flowchart LR
   subgraph Data
-    G[roads.geojson<br/>14 roads · 9 junctions]
+    G[city GeoJSON files<br/>Hyderabad · Guntakal]
   end
 
   subgraph Simulation["Simulation (src/sim) · no DOM"]
@@ -120,7 +148,7 @@ flowchart LR
 
 ```
 src/
-  data/       roads.geojson (hand-authored Hyderabad roads) + loader
+  data/       hyderabad.geojson, guntakal.geojson + cities.ts (per-city settings)
   sim/        config, network graph, engine (tick loop), signals, demand curve, alerts, state types
   ai/         predict.ts (regression), route.ts (Dijkstra), reroute.ts (suggestions)
   map/        mapView.ts (roads/junctions/pins/reroutes), vehicleLayer.ts (canvas), sparkline, colours
@@ -128,7 +156,9 @@ src/
   ui/         controls.ts (header), demo.ts (Demo Mode script), toasts, modal, map overlays
   styles/     main.css
   main.ts     wires everything together and runs the animation loop
-tests/        predict, route and simulation tests
+tests/        predict, route and simulation tests (both cities)
+android/      Capacitor Android project (Play Store app)
+assets/       app icon and splash-screen sources
 ```
 
 ### How the simulation works (short version)
@@ -161,4 +191,6 @@ tests/        predict, route and simulation tests
 
 ---
 
-_Coordinates are hand-authored approximations of real Hyderabad roads; traffic is simulated for demonstration._
+_Hyderabad coordinates are hand-authored approximations of real roads; Guntakal roads are traced from OpenStreetMap
+(© OpenStreetMap contributors, ODbL). Smaller Guntakal roads have no name in OpenStreetMap, so they are labelled by the
+neighbourhoods they connect. Traffic is simulated for demonstration._

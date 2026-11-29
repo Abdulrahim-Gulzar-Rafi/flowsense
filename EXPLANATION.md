@@ -7,25 +7,39 @@
 - It suggests other roads drivers can take to avoid a jam, and shows how many minutes they would save.
 - It can control traffic signals so busy roads get more green-light time.
 - It was made for our school theme, **"AI for Better Life"**.
+- It works on computers and on phones, and it can be installed as an **Android app**.
 
 ## How it was made
 - The whole project was built with **Claude Code**, an AI assistant that helps write computer programs.
 - The map comes from **OpenStreetMap**, a free online map made by volunteers around the world.
 - The background map loads from the internet, so you need internet to see it.
+- The roads of Guntakal were copied from OpenStreetMap's real road data, so they follow the real streets.
 
-## Why Hyderabad?
+## Why Hyderabad and Guntakal?
 - We chose Hyderabad because it is a big, busy Indian city where traffic jams are part of daily life.
 - We focused on the area around **Hussain Sagar lake**, one of the best-known parts of the city.
 - The area has famous roads like **Tank Bund Road**, **Necklace Road**, **Raj Bhavan Road** and **NTR Marg**.
 - It has well-known junctions like **Khairatabad, Panjagutta, Ameerpet, Begumpet, Paradise Circle, Lakdikapul and Liberty**.
 - The lake sits in the middle, so cars have to go around it. This makes it a good place to show how a jam on one road affects the others.
 - The roads on our map follow the real roads closely, but not perfectly.
+- We also added **Guntakal**, a railway town in Anantapur district, **Andhra Pradesh**.
+- Guntakal shows that traffic problems are not only for big cities: small towns have busy roads too, especially near the **railway station**, the **bus stand** and the **hospital**.
+- In Guntakal we show roads like **SH 44**, **SH 400**, **Guntakal Main Road**, **Station Road** and **Tilak Nagar Road**.
+- Its junctions include **Guntakal Junction railway station, the Bus Stand and Government Hospital, P&T Colony, Guntakoru, Donimukkala, Patha Guntakal, Ambedkar Nagar and Timmanacherla**.
+- Some small roads in Guntakal have no official name on the map, so we named them after the areas they connect.
+- You can switch between the two cities using the **city button** at the top of the screen.
 
 ## What it does *not* cover
-- FlowSense does not cover all of Hyderabad, and it does not cover other cities.
-- It shows only a small part of one city (14 roads and 9 junctions) as a demonstration.
+- FlowSense does not cover all of Hyderabad or all of Guntakal, and it does not cover other cities.
+- It shows only a small part of each: 14 roads and 9 junctions in Hyderabad, and 13 roads and 10 junctions in Guntakal, as a demonstration.
 - The cars are not real. They are **simulated**: the computer creates pretend cars that behave like real traffic.
 - The same idea could later be grown to cover a whole city, or many cities.
+
+## Using it on a phone
+- On a phone, the map fills the whole screen.
+- The buttons are inside the **☰ menu** at the top right.
+- The numbers and charts are in a panel at the bottom. Tap it to slide it up, and tap again to slide it down.
+- The map key (legend) is folded into a small **Legend** button so it doesn't cover the roads.
 
 ## What you see on the screen
 - **Coloured roads:** green means smooth, orange means busy, and red means jammed.
@@ -50,7 +64,8 @@
 - When a road turns red, it looks for the fastest way around the jam.
 - The new route appears as a **moving blue dashed line**, with a message like "saves about 4 minutes".
 - Drivers using the app (the teal dots) really do switch to the new road, and you can watch the jam get smaller.
-- For example, when Tank Bund Road jams, FlowSense sends drivers along **Lower Tank Bund Road past Indira Park**.
+- For example, when Tank Bund Road jams in Hyderabad, FlowSense sends drivers along **Lower Tank Bund Road past Indira Park**.
+- In Guntakal, when Tilak Nagar Road jams, it sends drivers along **SH 400 and Guntakal Main Road** through Donimukkala and Patha Guntakal.
 
 ## AI feature 3: smart traffic signals
 - A normal signal gives every road the same green time, even when nobody is waiting.
@@ -68,7 +83,7 @@
 
 ## The buttons
 - **Rush Hour** makes three times as many cars appear, like office time in the morning.
-- **Accident on Tank Bund Road** pretends there's a crash. The road can then carry far fewer cars, and a 🚧 sign appears.
+- **Accident** pretends there's a crash on Tank Bund Road (Hyderabad) or Tilak Nagar Road (Guntakal). The road can then carry far fewer cars, and a 🚧 sign appears.
 - **Clear Accident** removes the crash.
 - **Reset** starts everything again from the beginning.
 - **Play, pause and speed** (1x, 2x, 4x) let you slow down or speed up the action.
@@ -85,7 +100,7 @@
 
 ## What could come next
 - Using **real traffic cameras** to count real cars instead of pretend ones.
-- Covering **the whole of Hyderabad**, and then other cities.
+- Covering **the whole of Hyderabad and Guntakal**, and then many more cities and towns.
 - Sending warnings and better routes **straight to people's phones**.
 - **Green corridors** that turn signals green ahead of an ambulance.
 - Making predictions smarter by learning from weather, festivals, holidays and cricket matches.

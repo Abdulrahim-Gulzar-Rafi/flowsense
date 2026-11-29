@@ -40,9 +40,11 @@ export class MapView {
     for (const road of this.net.roadList) {
       // dark casing underneath makes the coloured line readable on any tile
       L.polyline(road.points, { color: '#05080d', weight: 12, opacity: 0.85, className: 'road-casing', interactive: false }).addTo(this.map);
-      const line = L.polyline(road.points, { color: COLORS.good, weight: 7, opacity: 0.95, className: 'road-line', lineCap: 'round' }).addTo(this.map);
-      line.on('click', (e) => this.openRoadPopup(road, e.latlng));
-      line.bindTooltip(road.name, { sticky: true, direction: 'top', opacity: 0.9 });
+      const line = L.polyline(road.points, { color: COLORS.good, weight: 7, opacity: 0.95, className: 'road-line', lineCap: 'round', interactive: false }).addTo(this.map);
+      // invisible, much wider line on top: easy to tap with a finger
+      const hit = L.polyline(road.points, { color: '#000', weight: 24, opacity: 0, className: 'road-hit' }).addTo(this.map);
+      hit.on('click', (e) => this.openRoadPopup(road, e.latlng));
+      if (!L.Browser.mobile) hit.bindTooltip(road.name, { sticky: true, direction: 'top', opacity: 0.9 });
       this.roadLines.set(road.id, line);
     }
   }
@@ -58,7 +60,7 @@ export class MapView {
   private openRoadPopup(road: Road, at: L.LatLng) {
     const el = document.createElement('div');
     el.className = 'road-pop';
-    const popup = L.popup({ minWidth: 290, maxWidth: 320, autoPan: true });
+    const popup = L.popup({ minWidth: Math.min(290, window.innerWidth - 70), maxWidth: 320, autoPan: true, autoPanPaddingTopLeft: [10, 60] });
     popup.on('remove', () => { if (this.popup?.popup === popup) this.popup = null; });
     this.popup = { roadId: road.id, el, popup };
     this.renderPopup(); // fill content first so Leaflet measures the real size

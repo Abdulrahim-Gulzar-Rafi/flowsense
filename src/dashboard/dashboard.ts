@@ -5,16 +5,27 @@ import { formatClock } from '../sim/demand';
 import type { Alert } from '../sim/state';
 import { CityChart, TopRoadsChart } from './charts';
 
-const shortName = (name: string) => name.split(' (')[0];
+/** Short label for charts. If several stretches share a name (e.g. 'Guntakal Main Road'),
+ *  add where that stretch leads: 'Guntakal Main Rd → Patha Guntakal'. */
+function chartNames(names: string[]): string[] {
+  const short = names.map((n) => n.split(' (')[0]);
+  return names.map((n, i) => {
+    if (short.filter((x) => x === short[i]).length === 1) return short[i];
+    const to = n.match(/→ ([^)]+)\)/)?.[1] ?? '';
+    return `${short[i].replace(/ Road$/, ' Rd')} → ${to}`;
+  });
+}
 
 export class Dashboard {
   private el: Record<string, HTMLElement> = {};
   private city: CityChart;
   private top: TopRoadsChart;
   private renderedAlerts: string | null = null;
+  private labels: string[];
 
   constructor(root: HTMLElement, private sim: Simulation) {
     root.innerHTML = `
+      <button class="sheet-handle" data-k="handle" aria-expanded="false"><span class="grip"></span><span data-k="handleText">📊 Dashboard</span><span class="chev">▲</span></button>
       <div class="kpis">
         <div class="card kpi"><div class="kpi-label">🚗 Active vehicles</div><div class="kpi-value" data-k="vehicles">0</div><div class="kpi-sub" data-k="trips"></div></div>
         <div class="card kpi"><div class="kpi-label">⏱ Avg city speed</div><div class="kpi-value"><span data-k="speed">0</span><small>km/h</small></div><div class="kpi-sub" data-k="speedSub"></div></div>
@@ -38,6 +49,13 @@ export class Dashboard {
     this.city = new CityChart(this.el.cityChart);
     this.top = new TopRoadsChart(this.el.topChart);
     this.el.roadsTotal.textContent = `/ ${sim.net.roadList.length}`;
+    this.labels = chartNames(sim.net.roadList.map((r) => r.name));
+
+    // On phones the sidebar is a bottom sheet: tap the handle to slide the charts up.
+    this.el.handle.onclick = () => {
+      const open = document.body.classList.toggle('sheet-open');
+      this.el.handle.setAttribute('aria-expanded', String(open));
+    };
   }
 
   /** Fast-changing numbers (called ~4×/s). */
@@ -62,6 +80,9 @@ export class Dashboard {
     this.el.alertCard.classList.toggle('warn', active.some((a) => a.kind !== 'prediction'));
     this.el.waiting.textContent = String(waiting);
     this.el.rerouted.textContent = String(st.rerouted);
+    this.el.handleText.textContent = active.length
+      ? `📊 Dashboard · ${active.length} active alert${active.length > 1 ? 's' : ''}`
+      : '📊 Dashboard · charts & alerts';
   }
 
   /** Charts and log (called ~2×/s). */
@@ -69,7 +90,7 @@ export class Dashboard {
     const st = this.sim.state;
     this.city.update(st.cityHistory, st.cityForecast, st.time - (st.time % CONFIG.sampleEvery));
     const top = this.sim.net.roadList
-      .map((r) => ({ name: shortName(r.name), density: st.roads.get(r.id)!.smooth }))
+      .map((r, i) => ({ name: this.labels[i], density: st.roads.get(r.id)!.smooth }))
       .sort((a, b) => b.density - a.density)
       .slice(0, 5);
     this.top.update(top);
