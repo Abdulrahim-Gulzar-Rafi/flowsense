@@ -1,0 +1,386 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "AMP",
+    "name": "Ameerpet",
+    "entryWeight": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.4483, 17.4375]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "PJG",
+    "name": "Panjagutta",
+    "entryWeight": 2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.451, 17.4262]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "BGP",
+    "name": "Begumpet",
+    "entryWeight": 2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.4662, 17.4412]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "KTB",
+    "name": "Khairatabad",
+    "entryWeight": 2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.4606, 17.4122]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "LKP",
+    "name": "Lakdikapul",
+    "entryWeight": 2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.4645, 17.404]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "LIB",
+    "name": "Liberty",
+    "entryWeight": 2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.4792, 17.403]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "LTB",
+    "name": "Lower Tank Bund (Telugu Talli)",
+    "entryWeight": 2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.4782, 17.4145]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "UTB",
+    "name": "Upper Tank Bund (Kavadiguda)",
+    "entryWeight": 2
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.4878, 17.4318]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "junction",
+    "id": "PDS",
+    "name": "Paradise Circle",
+    "entryWeight": 3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [78.4877, 17.4433]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r1",
+    "name": "Ameerpet Rd (Ameerpet → Panjagutta)",
+    "capacity": 90,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4483, 17.4375],
+     [78.4494, 17.432],
+     [78.451, 17.4262]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r2",
+    "name": "Raj Bhavan Rd (Panjagutta → Khairatabad)",
+    "capacity": 135,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.451, 17.4262],
+     [78.4568, 17.4205],
+     [78.4606, 17.4122]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r3",
+    "name": "Khairatabad Rd (→ Lakdikapul)",
+    "capacity": 90,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4606, 17.4122],
+     [78.4628, 17.408],
+     [78.4645, 17.404]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r4",
+    "name": "Assembly Rd (Lakdikapul → Liberty)",
+    "capacity": 130,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4645, 17.404],
+     [78.47, 17.3995],
+     [78.4752, 17.4005],
+     [78.4792, 17.403]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r5",
+    "name": "NTR Marg (Khairatabad → Telugu Talli)",
+    "capacity": 150,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4606, 17.4122],
+     [78.4665, 17.4095],
+     [78.4725, 17.41],
+     [78.4762, 17.4128],
+     [78.4782, 17.4145]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r6",
+    "name": "Liberty Rd (Liberty → Telugu Talli)",
+    "capacity": 95,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4792, 17.403],
+     [78.4796, 17.4088],
+     [78.4782, 17.4145]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r7",
+    "name": "Tank Bund Rd (Telugu Talli → Kavadiguda)",
+    "capacity": 100,
+    "speedLimit": 50
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4782, 17.4145],
+     [78.4838, 17.423],
+     [78.4878, 17.4318]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r8",
+    "name": "Necklace Rd (Khairatabad → Kavadiguda)",
+    "capacity": 340,
+    "speedLimit": 50
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4606, 17.4122],
+     [78.4632, 17.4214],
+     [78.464, 17.4345],
+     [78.47, 17.4365],
+     [78.4784, 17.4355],
+     [78.483, 17.4334],
+     [78.4878, 17.4318]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r9",
+    "name": "Ranigunj Rd (Kavadiguda → Paradise)",
+    "capacity": 90,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4878, 17.4318],
+     [78.4886, 17.438],
+     [78.4877, 17.4433]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r10",
+    "name": "SP Rd (Paradise → Begumpet)",
+    "capacity": 170,
+    "speedLimit": 50
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4877, 17.4433],
+     [78.479, 17.4446],
+     [78.472, 17.4438],
+     [78.4662, 17.4412]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r11",
+    "name": "Begumpet Rd (Begumpet → Ameerpet)",
+    "capacity": 140,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4662, 17.4412],
+     [78.4572, 17.4398],
+     [78.4483, 17.4375]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r12",
+    "name": "Greenlands Rd (Begumpet → Panjagutta)",
+    "capacity": 165,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4662, 17.4412],
+     [78.4596, 17.4335],
+     [78.451, 17.4262]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r13",
+    "name": "RTC X Rds Rd (Liberty → Paradise)",
+    "capacity": 465,
+    "speedLimit": 50
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4792, 17.403],
+     [78.487, 17.4022],
+     [78.4968, 17.4058],
+     [78.4985, 17.4195],
+     [78.4955, 17.4362],
+     [78.4877, 17.4433]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "kind": "road",
+    "id": "r14",
+    "name": "Lower Tank Bund Rd (Telugu Talli → Kavadiguda via Indira Park)",
+    "capacity": 120,
+    "speedLimit": 40
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [78.4782, 17.4145],
+     [78.4842, 17.4158],
+     [78.4893, 17.4232],
+     [78.4878, 17.4318]
+    ]
+   }
+  }
+ ]
+}
