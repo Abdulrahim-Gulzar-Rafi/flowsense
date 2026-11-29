@@ -33,7 +33,7 @@ The result: wasted time, wasted fuel, more pollution, and ambulances stuck in qu
 
 - 📍 **Two cities**, switchable from the header:
   - **Hyderabad**: 14 roads and 9 junctions around Hussain Sagar (hand-traced)
-  - **Guntakal**: 13 roads and 10 junctions (Railway Station, Bus Stand, SH 44, SH 400, Guntakal Main Road), traced from real OpenStreetMap road data
+  - **Guntakal**: 13 roads and 10 junctions (Railway Station, Bus Stand, SH 44, SH 400, Guntakal Main Road, Dharmaram Gate Road), traced from real OpenStreetMap road data, with the same traffic level as Hyderabad
 - 🗺️ **Live map** (Leaflet + OpenStreetMap, dark theme)
 - 📱 **Works on phones**: full-screen map, controls in a ☰ menu, dashboard in a swipe-up sheet
 - 🚗 **Traffic simulation**: cars, buses and ambulances drive along the roads, slow down as roads fill up, queue at signals, and keep to the **left** like in India
@@ -44,7 +44,7 @@ The result: wasted time, wasted fuel, more pollution, and ambulances stuck in qu
 - 🧭 **Suggested reroutes** drawn as animated blue dashed lines with "saves ~X min"; 60% of drivers (teal dots) follow them
 - 🚦 **Adaptive signals** ON/OFF toggle to compare live
 - 📊 **Dashboard**: KPI tiles, city-wide density chart with dashed AI forecast, top-5 congested roads, alerts log
-- 🎬 **Scenario buttons**: Rush Hour (×3), Accident (−70% capacity on Tank Bund Rd in Hyderabad, Tilak Nagar Road in Guntakal), Clear Accident, Reset
+- 🎬 **Scenario buttons**: Rush Hour (×3), Accident (−70% capacity on Tank Bund Rd in Hyderabad; at the Dharmaram Gate railway crossing in Guntakal), Clear Accident, Reset
 - ▶️ **Demo Mode**: a scripted ~90-second story that runs everything automatically
 - 💡 **"How the AI works"** explainer for presenting
 

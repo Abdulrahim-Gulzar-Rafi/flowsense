@@ -98,6 +98,7 @@ export interface SimState {
   // scenario switches
   rush: boolean;
   accidentRoad: string | null;
+  accidentAt: [number, number] | null; // exact spot of the crash (for the 🚧 icon), if known
   adaptiveSignals: boolean;
   surge: { origins: string[]; dests: string[]; rate: number } | null; // demo-only extra trips
   // counters

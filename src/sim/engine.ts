@@ -56,7 +56,7 @@ export class Simulation {
       time: 0, vehicles: new Map(), lanes, roads, junctions,
       signals: createSignals(this.net),
       alerts: [], events: [], suggestions: [], cityHistory: [], cityForecast: [],
-      rush: false, accidentRoad: null, adaptiveSignals: adaptive, surge: null,
+      rush: false, accidentRoad: null, accidentAt: null, adaptiveSignals: adaptive, surge: null,
       nextVehicleId: 1, nextAlertId: 1, spawned: 0, completed: 0, rerouted: 0,
     };
     for (let i = 0; i < warmupTicks; i++) this.step();
@@ -76,14 +76,16 @@ export class Simulation {
     this.state.surge = surge;
   }
 
-  triggerAccident(roadId: string) {
+  /** Crash on a road. Optionally say where (e.g. "Dharmaram Gate railway crossing") for the icon and alert. */
+  triggerAccident(roadId: string, near?: { name: string; at: [number, number] }) {
     if (this.state.accidentRoad) this.clearAccident();
     const road = this.net.roads.get(roadId)!;
     this.state.accidentRoad = roadId;
+    this.state.accidentAt = near?.at ?? null;
     this.state.roads.get(roadId)!.capacity = Math.max(1, Math.round(road.capacity * CONFIG.accidentCapacityFactor));
     raiseAlert(this.state, {
       kind: 'incident', targetType: 'road', targetId: roadId, location: road.name, severity: 'high',
-      message: `🚧 Accident reported on ${road.name}: capacity −70%`,
+      message: `🚧 Accident reported on ${road.name}${near ? ` near ${near.name}` : ''}: capacity −70%`,
     });
   }
 
@@ -92,6 +94,7 @@ export class Simulation {
     if (!id) return;
     this.state.roads.get(id)!.capacity = this.net.roads.get(id)!.capacity;
     this.state.accidentRoad = null;
+    this.state.accidentAt = null;
     const a = findActive(this.state, 'incident', id);
     if (a) resolveAlert(this.state, a, 'cleared');
   }

@@ -303,8 +303,8 @@
    "properties": {
     "kind": "road",
     "id": "g5",
-    "name": "Guntakoru Road (Guntakoru → P&T Colony)",
-    "capacity": 95,
+    "name": "Dharmaram Gate Road (Guntakoru → P&T Colony)",
+    "capacity": 40,
     "speedLimit": 30
    },
    "geometry": {

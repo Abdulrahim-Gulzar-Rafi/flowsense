@@ -75,7 +75,8 @@ export class Overlays {
     const html = sugg
       .map((s) => {
         const road = this.sim.net.roads.get(s.roadId)!;
-        const via = s.detourRoads.map((id) => this.sim.net.roads.get(id)!.name.split(' (')[0]).join(' → ');
+        // consecutive stretches can share a name (e.g. two parts of Station Road): list each name once
+        const via = [...new Set(s.detourRoads.map((id) => this.sim.net.roads.get(id)!.name.split(' (')[0]))].join(' → ');
         const mins = s.savingSec / 60;
         return `<div class="reroute-card glass"><div class="big">🧭</div><div>
           <div class="t1">Suggested reroute saves <span class="save">~${mins.toFixed(1)} min</span></div>

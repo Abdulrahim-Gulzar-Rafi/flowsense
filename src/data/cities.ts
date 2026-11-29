@@ -11,7 +11,8 @@ export interface City {
   area: string;            // shown on the map, e.g. "Hussain Sagar, Hyderabad"
   network: Network;
   demandScale: number;     // 1 = Hyderabad-level traffic; a small town has less
-  accidentRoad: string;    // road used by the Accident button and the demo story
+  demoRoad: string;        // road the Demo Mode story makes jam (it needs a good detour)
+  accident: { road: string; near?: { name: string; at: [number, number] } }; // the Accident button
   demoSurge: { origins: string[]; dests: string[]; rate: number }; // extra demo trips over that road
 }
 
@@ -22,7 +23,8 @@ export const CITIES: Record<string, City> = {
     area: 'Hussain Sagar, Hyderabad',
     network: buildNetwork(JSON.parse(hyderabadRaw)),
     demandScale: 1,
-    accidentRoad: 'r7', // Tank Bund Rd, with a parallel detour via Lower Tank Bund Rd
+    demoRoad: 'r7', // Tank Bund Rd, with a parallel detour via Lower Tank Bund Rd
+    accident: { road: 'r7' },
     demoSurge: { origins: ['LIB', 'LTB'], dests: ['UTB'], rate: 0.3 },
   },
   guntakal: {
@@ -30,8 +32,10 @@ export const CITIES: Record<string, City> = {
     name: 'Guntakal',
     area: 'Guntakal town, Andhra Pradesh',
     network: buildNetwork(JSON.parse(guntakalRaw)),
-    demandScale: 0.45,
-    accidentRoad: 'g13', // Tilak Nagar Road, with a detour via SH 400 & Guntakal Main Road
+    demandScale: 1, // same traffic level as Hyderabad
+    demoRoad: 'g13', // Tilak Nagar Road, with a detour via SH 400 & Guntakal Main Road
+    // Dharmaram Gate Road crosses the railway here (level crossing position from OpenStreetMap)
+    accident: { road: 'g5', near: { name: 'Dharmaram Gate railway crossing', at: [15.16637, 77.37416] } },
     demoSurge: { origins: ['BUS', 'PT', 'W', 'STN'], dests: ['AMB'], rate: 0.25 },
   },
 };

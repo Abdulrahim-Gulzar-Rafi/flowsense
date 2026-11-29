@@ -24,7 +24,8 @@
 - The roads on our map follow the real roads closely, but not perfectly.
 - We also added **Guntakal**, a railway town in Anantapur district, **Andhra Pradesh**.
 - Guntakal shows that traffic problems are not only for big cities: small towns have busy roads too, especially near the **railway station**, the **bus stand** and the **hospital**.
-- In Guntakal we show roads like **SH 44**, **SH 400**, **Guntakal Main Road**, **Station Road** and **Tilak Nagar Road**.
+- In Guntakal we show roads like **SH 44**, **SH 400**, **Guntakal Main Road**, **Station Road**, **Dharmaram Gate Road** and **Tilak Nagar Road**.
+- Guntakal has just as much traffic in our app as Hyderabad, so you can compare the two fairly.
 - Its junctions include **Guntakal Junction railway station, the Bus Stand and Government Hospital, P&T Colony, Guntakoru, Donimukkala, Patha Guntakal, Ambedkar Nagar and Timmanacherla**.
 - Some small roads in Guntakal have no official name on the map, so we named them after the areas they connect.
 - You can switch between the two cities using the **city button** at the top of the screen.
@@ -66,6 +67,7 @@
 - Drivers using the app (the teal dots) really do switch to the new road, and you can watch the jam get smaller.
 - For example, when Tank Bund Road jams in Hyderabad, FlowSense sends drivers along **Lower Tank Bund Road past Indira Park**.
 - In Guntakal, when Tilak Nagar Road jams, it sends drivers along **SH 400 and Guntakal Main Road** through Donimukkala and Patha Guntakal.
+- When there is an accident at the **Dharmaram Gate railway crossing**, it sends drivers around through **SH 44 and Station Road**.
 
 ## AI feature 3: smart traffic signals
 - A normal signal gives every road the same green time, even when nobody is waiting.
@@ -83,7 +85,7 @@
 
 ## The buttons
 - **Rush Hour** makes three times as many cars appear, like office time in the morning.
-- **Accident** pretends there's a crash on Tank Bund Road (Hyderabad) or Tilak Nagar Road (Guntakal). The road can then carry far fewer cars, and a 🚧 sign appears.
+- **Accident** pretends there's a crash: on Tank Bund Road in Hyderabad, or at the **Dharmaram Gate railway crossing** in Guntakal. The road can then carry far fewer cars, and a 🚧 sign appears.
 - **Clear Accident** removes the crash.
 - **Reset** starts everything again from the beginning.
 - **Play, pause and speed** (1x, 2x, 4x) let you slow down or speed up the action.

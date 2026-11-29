@@ -49,7 +49,7 @@ const controls = new Controls(
     togglePlay: () => { paused = !paused; refreshControls(); },
     setSpeed: (x) => { speed = x; refreshControls(); },
     toggleRush: () => { sim.setRush(!sim.state.rush); refreshControls(); },
-    accident: () => { sim.triggerAccident(city.accidentRoad); refreshControls(); },
+    accident: () => { sim.triggerAccident(city.accident.road, city.accident.near); refreshControls(); },
     clearAccident: () => { sim.clearAccident(); refreshControls(); },
     reset: () => { demo.stop(); resetViews(); sim.reset(); refreshControls(); },
     setAdaptive: (on) => { sim.setAdaptiveSignals(on); refreshControls(); },
@@ -66,7 +66,7 @@ const controls = new Controls(
     help: () => openAiModal(),
     setCity: (id) => switchCity(id),
   },
-  shortRoadName(city.network.roads.get(city.accidentRoad)!.name),
+  shortRoadName(city.network.roads.get(city.accident.road)!.name),
   Object.values(CITIES).map((c) => ({ id: c.id, name: c.name })),
   city.id,
 );

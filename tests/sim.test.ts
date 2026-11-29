@@ -5,7 +5,8 @@ import { DemoMode } from '../src/ui/demo';
 
 describe.each(Object.values(CITIES))('$name', (city) => {
   const net = city.network;
-  const ROAD = city.accidentRoad;
+  const ROAD = city.demoRoad;
+  const ACC = city.accident.road;
 
   it('road network is a graph whose roads end on junctions', () => {
     expect(net.roadList.length).toBeGreaterThanOrEqual(12);
@@ -38,13 +39,15 @@ describe.each(Object.values(CITIES))('$name', (city) => {
 
   it('an accident turns the road red and a reroute is suggested; clearing it recovers', () => {
     const sim = new Simulation(net, 7, city.demandScale);
-    sim.triggerAccident(ROAD);
-    for (let i = 0; i < 700; i++) sim.step(); // a quiet town road takes ~1 min to jam
-    expect(sim.state.roads.get(ROAD)!.congested).toBe(true);
-    expect(sim.state.suggestions.some((s) => s.roadId === ROAD && s.savingSec > 0)).toBe(true);
+    sim.triggerAccident(ACC, city.accident.near);
+    expect(sim.state.accidentAt).toEqual(city.accident.near?.at ?? null);
+    for (let i = 0; i < 700; i++) sim.step();
+    expect(sim.state.roads.get(ACC)!.congested).toBe(true);
+    expect(sim.state.suggestions.some((s) => s.roadId === ACC && s.savingSec > 0)).toBe(true);
     sim.clearAccident();
     for (let i = 0; i < 400; i++) sim.step();
-    expect(sim.state.roads.get(ROAD)!.congested).toBe(false);
+    expect(sim.state.roads.get(ACC)!.congested).toBe(false);
+    expect(sim.state.accidentAt).toBeNull();
   });
 
   it('adaptive signals leave fewer vehicles waiting than fixed timers', () => {

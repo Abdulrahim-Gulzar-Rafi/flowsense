@@ -99,7 +99,7 @@ export class MapView {
 
     this.syncAlertPins(st.alerts.filter((a) => a.status === 'active' && a.targetType === 'road' && a.kind !== 'incident'));
     this.syncReroutes(st.suggestions.slice(0, 2));
-    this.syncIncident(st.accidentRoad);
+    this.syncIncident(st.accidentRoad, st.accidentAt);
     this.renderPopup();
   }
 
@@ -151,11 +151,11 @@ export class MapView {
     }
   }
 
-  private syncIncident(roadId: string | null) {
+  private syncIncident(roadId: string | null, at: [number, number] | null = null) {
     if (!roadId) { this.incident?.remove(); this.incident = null; return; }
     if (this.incident) return;
     const road = this.net.roads.get(roadId)!;
-    this.incident = L.marker(this.midpoint(road), {
+    this.incident = L.marker(at ?? this.midpoint(road), {
       icon: L.divIcon({ className: '', html: '<div class="incident-pin" title="Accident">🚧</div>', iconSize: [0, 0] }),
       interactive: false, zIndexOffset: 1000,
     }).addTo(this.map);

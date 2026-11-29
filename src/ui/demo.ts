@@ -1,7 +1,7 @@
 // Demo Mode: a scripted ~90-second story driven by simulation events.
 // Each step waits for something to actually happen in the sim (with a timeout as a safety net),
 // so the captions always match what the audience sees on the map.
-// The story is the same for every city; it focuses on the city's `accidentRoad`.
+// The story is the same for every city; it focuses on the city's `demoRoad`.
 import { shortRoadName, type City } from '../data/cities';
 import type { Simulation } from '../sim/engine';
 
@@ -16,7 +16,7 @@ interface Step {
 }
 
 function buildSteps(city: City): Step[] {
-  const ROAD = city.accidentRoad;
+  const ROAD = city.demoRoad;
   const road = shortRoadName(city.network.roads.get(ROAD)!.name);
   const alertSince = (sim: Simulation, kind: string, since: number) =>
     sim.state.alerts.some((a) => a.kind === kind && a.targetId === ROAD && a.startedAt >= since);
